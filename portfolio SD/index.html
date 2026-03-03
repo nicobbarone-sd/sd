@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Marca</title>
+<style>
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* FONDO ANIMADO */
+body {
+    font-family: Arial, sans-serif;
+    background: url("fondo.jpg") no-repeat center top fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    animation: backgroundMove 15s linear infinite;
+}
+
+/* Animación vertical */
+@keyframes backgroundMove {
+    0% {
+        background-position: center top;
+    }
+    50% {
+        background-position: center bottom;
+    }
+    100% {
+        background-position: center top;
+    }
+}
+
+/* LOGO */
+.logo { margin-top: 60px; }
+.logo img { width: 180px; }
+}
+
+.logo img {
+    width: 180px;
+    display: block;
+}
+
+/* BOTONES */
+.buttons { margin: 40px 0; }
+
+.buttons button {
+    background: rgba(0,0,0,0.8);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.buttons button:hover {
+    background: white;
+    color: black;
+}
+
+/* SECCIONES */
+.content-section {
+    display: none;
+    max-width: 1200px;
+    margin: 0 auto 100px auto;
+}
+
+/* GALERIA */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto 100px auto;
+    padding: 40px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+.media {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #111;
+    width: 100%;
+    cursor: pointer;
+}
+
+.media img,
+.media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 🔥 DESCRIPCIONES ACTUALIZADAS */
+.description {
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-align: center;
+    background: rgba(0,0,0,0.9);
+    padding: 10px 12px;
+    font-weight: bold;
+    width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .gallery { grid-template-columns: 1fr; }
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+}
+
+.modal-content { max-width: 90%; max-height: 80%; }
+
+.modal img,
+.modal video {
+    max-width: 100%;
+    max-height: 70vh;
+}
+
+/* 🔥 DESCRIPCIÓN DEL MODAL ACTUALIZADA */
+.modal-description {
+    margin-top: 20px;
+    font-size: 14px;
+    max-width: 600px;
+    background: rgba(0,0,0,0.9);
+    padding: 12px 15px;
+    font-weight: bold;
+}
+
+.close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="logo">
+    <img src="logo.png" alt="Logo">
+</div>
+
+<div class="buttons">
+    <button onclick="showSection('merch')">MERCHANDISING</button>
+    <button onclick="showSection('visuales')">STAGE VISUALS</button>
+    <button onclick="showSection('custom')">CUSTOM PIECES</button>
+</div>
+
+<!-- MERCH (11 ITEMS) -->
+<section id="merch" class="content-section gallery">
+
+<div class="card"><div class="media"><img src="blassic black.jpg"></div><div class="description">"Midnight Blassic" black tee for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="blassic white.jpg"></div><div class="description">"Midnight Blassic" white tee for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="blassic beanie.jpg"></div><div class="description">"Midnight Blassic" black beanie for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="antagonist hoodie.png"></div><div class="description">Antagonist 2.0 Tour black hoodie for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="antagonist longsleeve.png"></div><div class="description">Antagonist 2.0 Tour black longsleeve for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="antagonist beanie.png"></div><div class="description">Antagonist 2.0 Tour black beanie for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="antagonist shortsleeve.png"></div><div class="description">Antagonist 2.0 Tour camo tee for ApolloRed1</div></div>
+<div class="card"><div class="media"><img src="dhr one.png"></div><div class="description">"DHR" black longsleeve for ApolloRed1 & Nine Vicious Atlanta show</div></div>
+<div class="card"><div class="media"><img src="dhr two.png"></div><div class="description">Black tee for ApolloRed1 & Nine Vicious Atlanta show</div></div>
+<div class="card"><div class="media"><img src="dhr three.png"></div><div class="description">"DHR" black hoodie for ApolloRed1 & Nine Vicious Atlanta show</div></div>
+<div class="card"><div class="media"><img src="16 tee.png"></div><div class="description">"16" black longsleeve for 16yrsold in collaboration with OnyxApparel</div></div>
+
+</section>
+
+<!-- VISUALES -->
+<section id="visuales" class="content-section gallery">
+
+<div class="card"><div class="media"><video src="LA visuals.mov" autoplay muted loop playsinline></video></div><div class="description">Stage visuals for ApolloRed1 - HXG La show - with Unculturals</div></div>
+<div class="card"><div class="media"><video src="Antagonist visuals.mov" autoplay muted loop playsinline></video></div><div class="description">Stage visuals for ApolloRed1 - Antagonist 2.0 Tour - with Unculturals</div></div>
+
+</section>
+
+<!-- CUSTOM -->
+<section id="custom" class="content-section gallery">
+
+<div class="card"><div class="media"><video src="custom1.mov" autoplay muted loop playsinline></video></div><div class="description">Custom "Baby Demon" pendant for ApolloRed1 - with JewelryUnlimited</div></div>
+<div class="card"><div class="media"><video src="custom2.mov" autoplay muted loop playsinline></video></div><div class="description">Custom "Upside down cross" pendant for ApolloRed1 - with JewelryUnlimited </div></div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<div class="modal-content" id="modalContent"></div>
+<div class="modal-description" id="modalDescription"></div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const sections = document.querySelectorAll('.content-section');
+
+    // 🔥 FORZAR que todas arranquen cerradas
+    sections.forEach(section => {
+        section.style.display = "none";
+    });
+
+});
+
+function showSection(sectionId) {
+
+    const sections = document.querySelectorAll('.content-section');
+
+    sections.forEach(section => {
+
+        if (section.id === sectionId) {
+
+            if (section.style.display === "grid") {
+                section.style.display = "none";
+            } else {
+                section.style.display = "grid";
+            }
+
+        } else {
+            section.style.display = "none";
+        }
+
+    });
+}
+
+/* MODAL */
+
+const medias = document.querySelectorAll('.media');
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+const modalDescription = document.getElementById('modalDescription');
+
+medias.forEach(media => {
+    media.addEventListener('click', function() {
+
+        modalContent.innerHTML = "";
+
+        const element = this.querySelector('img, video');
+        const clone = element.cloneNode(true);
+
+        if (clone.tagName.toLowerCase() === "video") {
+            clone.setAttribute("controls", true);
+            clone.autoplay = true;
+        }
+
+        modalContent.appendChild(clone);
+
+        const description = this.parentElement.querySelector('.description').innerText;
+        modalDescription.innerText = description;
+
+        modal.style.display = "flex";
+    });
+});
+
+function closeModal() {
+    modal.style.display = "none";
+    modalContent.innerHTML = "";
+}
+
+modal.addEventListener('click', function(e){
+    if(e.target === modal){ closeModal(); }
+});
+
+</script>
+
+</body>
+</html>
